@@ -22,9 +22,21 @@ class EventViewModel @Inject constructor(
         initialValue = emptyList()
     )
 
-    fun addEvent(title: String, description: String, categoryId: Long) {
+    fun addEvent(
+        title: String,
+        description: String,
+        categoryId: Long,
+        onSuccess: () -> Unit = {},
+        onError: (Throwable) -> Unit = {}
+    ) {
         viewModelScope.launch {
-            repository.addEvent(title, description, categoryId)
+            runCatching {
+                repository.addEvent(title, description, categoryId)
+            }.onSuccess {
+                onSuccess()
+            }.onFailure { error ->
+                onError(error)
+            }
         }
     }
 }

@@ -24,13 +24,23 @@ class CategoryViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            repository.seedDefaultCategories()
+            runCatching { repository.seedDefaultCategories() }
         }
     }
 
-    fun addCategory(name: String) {
+    fun addCategory(
+        name: String,
+        onSuccess: () -> Unit = {},
+        onError: (Throwable) -> Unit = {}
+    ) {
         viewModelScope.launch {
-            repository.addCategory(name)
+            runCatching {
+                repository.addCategory(name)
+            }.onSuccess {
+                onSuccess()
+            }.onFailure { error ->
+                onError(error)
+            }
         }
     }
 }

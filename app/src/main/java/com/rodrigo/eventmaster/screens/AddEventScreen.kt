@@ -144,9 +144,10 @@ fun AddEventScreen(
                         eventViewModel.addEvent(
                             title = title,
                             description = description,
-                            categoryId = selectedCategoryId ?: return@Button
+                            categoryId = selectedCategoryId ?: return@Button,
+                            onSuccess = { navController.popBackStack() },
+                            onError = { error = context.getString(R.string.api_save_error) }
                         )
-                        navController.popBackStack()
                     }
                 },
                 modifier = Modifier.fillMaxWidth()

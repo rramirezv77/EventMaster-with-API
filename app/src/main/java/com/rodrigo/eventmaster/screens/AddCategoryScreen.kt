@@ -69,8 +69,11 @@ fun AddCategoryScreen(
                 }
 
                 if (error == null) {
-                    viewModel.addCategory(normalizedName)
-                    navController.popBackStack()
+                    viewModel.addCategory(
+                        name = normalizedName,
+                        onSuccess = { navController.popBackStack() },
+                        onError = { error = context.getString(R.string.api_save_error) }
+                    )
                 }
             },
             modifier = Modifier.fillMaxWidth()
