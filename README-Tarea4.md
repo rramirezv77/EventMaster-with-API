@@ -11,6 +11,7 @@ Implementacion de la Unidad IV:
 ```bash
 cd backend/eventmaster-api
 cp .env.example .env
+composer install
 php artisan key:generate
 php artisan migrate --seed
 php artisan serve
